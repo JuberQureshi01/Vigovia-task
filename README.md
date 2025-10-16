@@ -1,16 +1,79 @@
-# React + Vite
+Travel Itinerary PDF Generator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A dynamic, client-side React application that allows users to build detailed, multi-day travel itineraries and generate a professional, print-ready PDF. This project was built to demonstrate complex state management and frontend file generation capabilities.
 
-Currently, two official plugins are available:
+!
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Key Features
 
-## React Compiler
+Dynamic Form System: Users can add, edit, and remove various sections of the itinerary, including:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Multi-day plans with activities for morning, afternoon, and evening.
 
-## Expanding the ESLint configuration
+Hotel bookings and flight details.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Detailed payment plans with multiple installments.
+
+Lists for inclusions, exclusions, and important notes.
+
+Client-Side PDF Generation: Generates a high-quality, beautifully styled PDF of the complete itinerary directly in the browser using jsPDF and html2canvas. No backend is required.
+
+Component-Based Architecture: Built with a clean and reusable component structure in React.
+
+Responsive Design: A clean user interface styled with Tailwind CSS that works seamlessly on desktop and mobile devices.
+
+Tech Stack
+
+Framework: React (Vite)
+
+Styling: Tailwind CSS
+
+PDF Generation: jsPDF & html2canvas-pro
+
+State Management: React Hooks (useState)
+
+Getting Started
+
+To get a local copy up and running, follow these simple steps.
+
+Prerequisites
+
+Node.js (v16 or later)
+
+npm or yarn
+
+Installation & Setup
+
+Clone the repository:
+
+git clone [https://github.com/your-username/your-repository-name.git](https://github.com/JuberQureshi01/Vigovia-task)
+
+
+Navigate to the project directory:
+
+cd your-repository-name
+
+
+Install NPM packages:
+
+npm install
+
+
+Start the development server:
+
+npm run dev
+
+
+The application will be running on http://localhost:5173.
+
+How It Works
+
+The application captures all user input into a single state object in the main ItineraryBuilder component. When the "Get Itinerary PDF" button is clicked:
+
+A hidden React component (ItineraryPreview) is rendered with the current state data. This component is styled to look exactly like the final PDF.
+
+html2canvas captures this hidden component and converts it into a high-resolution PNG image.
+
+jsPDF takes this image, creates a new PDF document, and places the image inside it.
+
+The generated PDF is then automatically downloaded by the user's browser.
